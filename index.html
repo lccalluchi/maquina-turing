@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Máquina de Turing Multicinta</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/tape-viewer.css">
+    <link rel="stylesheet" href="assets/css/state-diagram.css">
+    <link rel="stylesheet" href="assets/css/transition-table.css">
+    <link rel="stylesheet" href="assets/css/controls.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+</head>
+<body>
+    <div id="app">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1>Simulador de Máquina de Turing Multicinta</h1>
+                <p class="subtitle">Teoría de la Computación - Laboratorio 12</p>
+            </div>
+            <div class="header-actions">
+                <button id="btn-import" class="btn-icon" title="Importar configuración">
+                    <span>📁</span>
+                </button>
+                <button id="btn-export" class="btn-icon" title="Exportar configuración">
+                    <span>💾</span>
+                </button>
+                <button id="btn-help" class="btn-icon" title="Ayuda">
+                    <span>❓</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <!-- PANEL IZQUIERDO: Configuración y Controles -->
+            <aside class="left-panel">
+                <!-- Configuración de la Máquina -->
+                <section class="config-section">
+                    <h2>Configuración</h2>
+
+                    <div class="form-group">
+                        <label for="machine-name">Nombre:</label>
+                        <input type="text" id="machine-name" placeholder="Mi Máquina de Turing">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="num-tapes">Número de Cintas:</label>
+                        <input type="number" id="num-tapes" min="1" max="5" value="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-alphabet">Alfabeto de Entrada:</label>
+                        <input type="text" id="input-alphabet" placeholder="0,1" value="0,1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tape-alphabet">Alfabeto de Cinta:</label>
+                        <input type="text" id="tape-alphabet" placeholder="0,1,X,Y,_" value="0,1,_">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="blank-symbol">Símbolo Blanco:</label>
+                        <input type="text" id="blank-symbol" value="_" maxlength="1">
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="is-deterministic" checked>
+                            Máquina Determinista
+                        </label>
+                    </div>
+
+                    <button id="btn-apply-config" class="btn-primary full-width">Aplicar Configuración</button>
+                </section>
+
+                <!-- Ejemplos Predefinidos -->
+                <section class="examples-section">
+                    <h2>Ejemplos</h2>
+                    <div class="example-buttons">
+                        <button class="btn-example" data-example="binary-addition">
+                            Suma Binaria
+                        </button>
+                        <button class="btn-example" data-example="palindrome">
+                            Verificador de Palíndromo
+                        </button>
+                        <button class="btn-example" data-example="multiplication">
+                            Multiplicación
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Entrada de Datos -->
+                <section class="input-section">
+                    <h2>Entrada</h2>
+                    <div id="tape-inputs">
+                        <div class="tape-input-group">
+                            <label for="tape-input-0">Cinta 1:</label>
+                            <input type="text" id="tape-input-0" class="tape-input" placeholder="Ej: 101">
+                        </div>
+                    </div>
+                    <button id="btn-load-input" class="btn-primary full-width">Cargar Entrada</button>
+                </section>
+
+                <!-- Panel de Control -->
+                <section class="controls-section">
+                    <h2>Controles</h2>
+                    <div class="control-buttons">
+                        <button id="btn-step" class="btn-control" title="Ejecutar un paso">
+                            <span>⏯️</span>
+                            <span class="btn-label">Paso</span>
+                        </button>
+                        <button id="btn-run" class="btn-control" title="Ejecutar automáticamente">
+                            <span>▶️</span>
+                            <span class="btn-label">Ejecutar</span>
+                        </button>
+                        <button id="btn-pause" class="btn-control" title="Pausar ejecución" disabled>
+                            <span>⏸️</span>
+                            <span class="btn-label">Pausar</span>
+                        </button>
+                        <button id="btn-reset" class="btn-control" title="Reiniciar máquina">
+                            <span>🔄</span>
+                            <span class="btn-label">Reiniciar</span>
+                        </button>
+                    </div>
+
+                    <div class="speed-control">
+                        <label for="speed-slider">Velocidad:</label>
+                        <input type="range" id="speed-slider" min="100" max="2000" value="500" step="100">
+                        <span id="speed-value">500ms</span>
+                    </div>
+
+                    <div class="execution-mode">
+                        <label for="execution-mode-select">Modo de Ejecución:</label>
+                        <select id="execution-mode-select">
+                            <option value="step">Paso a Paso</option>
+                            <option value="auto" selected>Automático</option>
+                            <option value="fast">Rápido</option>
+                        </select>
+                    </div>
+                </section>
+
+                <!-- Estado de la Máquina -->
+                <section class="status-section">
+                    <h2>Estado</h2>
+                    <div class="status-info">
+                        <div class="status-item">
+                            <span class="label">Estado Actual:</span>
+                            <span id="current-state" class="value">-</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="label">Pasos Ejecutados:</span>
+                            <span id="step-count" class="value">0</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="label">Estado de Máquina:</span>
+                            <span id="machine-status" class="value badge badge-idle">Inactiva</span>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- PANEL CENTRAL: Visualización Principal -->
+            <main class="center-panel">
+                <!-- Visualización de Cintas -->
+                <section class="tape-section">
+                    <h2>Cintas</h2>
+                    <div id="tape-viewer" class="tape-container">
+                        <!-- Renderizado dinámicamente -->
+                        <div class="empty-state">
+                            <p>Carga una entrada o selecciona un ejemplo para comenzar</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Diagrama de Estados -->
+                <section class="diagram-section">
+                    <h2>Diagrama de Estados</h2>
+                    <div class="diagram-toolbar">
+                        <button id="btn-add-state" class="btn-tool">➕ Estado</button>
+                        <button id="btn-add-transition" class="btn-tool">➕ Transición</button>
+                        <button id="btn-auto-layout" class="btn-tool">📐 Auto Layout</button>
+                        <button id="btn-zoom-in" class="btn-tool">🔍+</button>
+                        <button id="btn-zoom-out" class="btn-tool">🔍-</button>
+                    </div>
+                    <div id="state-diagram-container">
+                        <svg id="state-diagram" width="100%" height="400">
+                            <defs>
+                                <marker id="arrowhead" markerWidth="10" markerHeight="10"
+                                        refX="9" refY="3" orient="auto">
+                                    <polygon points="0 0, 10 3, 0 6" fill="#6b7280" />
+                                </marker>
+                            </defs>
+                            <g id="transitions-group"></g>
+                            <g id="states-group"></g>
+                        </svg>
+                        <div class="empty-state">
+                            <p>El diagrama se generará automáticamente al cargar una máquina</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tabla de Transiciones -->
+                <section class="transition-section">
+                    <h2>Tabla de Transiciones</h2>
+                    <div class="table-toolbar">
+                        <button id="btn-validate-transitions" class="btn-tool">✓ Validar</button>
+                        <button id="btn-clear-transitions" class="btn-tool">🗑️ Limpiar</button>
+                    </div>
+                    <div id="transition-table-container" class="table-container">
+                        <div class="empty-state">
+                            <p>La tabla de transiciones aparecerá aquí</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- PANEL DERECHO: Historial y Árbol de Ejecución -->
+            <aside class="right-panel">
+                <!-- Historial de Ejecución -->
+                <section class="history-section">
+                    <h2>Historial</h2>
+                    <div class="history-controls">
+                        <button id="btn-prev-step" class="btn-nav" disabled>◀️</button>
+                        <span id="history-position">0 / 0</span>
+                        <button id="btn-next-step" class="btn-nav" disabled>▶️</button>
+                    </div>
+                    <div id="execution-history" class="history-container">
+                        <div class="empty-state">
+                            <p>El historial de ejecución aparecerá aquí</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Árbol de Ejecución (No Determinista) -->
+                <section class="tree-section" id="execution-tree-section" style="display: none;">
+                    <h2>Árbol de Ejecución</h2>
+                    <div class="tree-controls">
+                        <button id="btn-expand-all" class="btn-tree">Expandir Todo</button>
+                        <button id="btn-collapse-all" class="btn-tree">Colapsar Todo</button>
+                    </div>
+                    <div id="execution-tree" class="tree-container">
+                        <!-- Árbol de ramificaciones -->
+                    </div>
+                    <div class="tree-legend">
+                        <div class="legend-item">
+                            <span class="badge badge-accepted">Aceptado</span>
+                            <span class="badge badge-rejected">Rechazado</span>
+                            <span class="badge badge-active">Activo</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Detalles del Paso Actual -->
+                <section class="step-details-section">
+                    <h2>Detalles del Paso</h2>
+                    <div id="step-details" class="details-container">
+                        <div class="detail-item">
+                            <strong>Transición:</strong>
+                            <div id="transition-detail" class="detail-value">-</div>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Símbolos Leídos:</strong>
+                            <div id="read-symbols" class="detail-value">-</div>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Símbolos Escritos:</strong>
+                            <div id="write-symbols" class="detail-value">-</div>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Movimientos:</strong>
+                            <div id="movements" class="detail-value">-</div>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <p>Simulador de Máquina de Turing Multicinta | Teoría de la Computación | 2025</p>
+        </footer>
+    </div>
+
+    <!-- MODALES -->
+    <!-- Modal de Importación -->
+    <div id="import-modal" class="modal" style="display: none;">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Importar Configuración</h3>
+                <button class="modal-close" id="modal-import-close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="import-options">
+                    <button id="btn-import-file" class="btn-import">📁 Desde Archivo</button>
+                    <button id="btn-import-json" class="btn-import">📝 Desde JSON</button>
+                </div>
+                <textarea id="json-input" placeholder="Pegar JSON aquí..." rows="10"></textarea>
+                <input type="file" id="file-input" accept=".json" style="display: none;">
+            </div>
+            <div class="modal-footer">
+                <button id="btn-confirm-import" class="btn-primary">Importar</button>
+                <button id="btn-cancel-import" class="btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Exportación -->
+    <div id="export-modal" class="modal" style="display: none;">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Exportar Configuración</h3>
+                <button class="modal-close" id="modal-export-close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="export-options">
+                    <label>
+                        <input type="checkbox" id="export-config" checked>
+                        Configuración de la Máquina
+                    </label>
+                    <label>
+                        <input type="checkbox" id="export-history">
+                        Historial de Ejecución
+                    </label>
+                </div>
+                <textarea id="json-output" readonly rows="10"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-download-json" class="btn-primary">💾 Descargar JSON</button>
+                <button id="btn-copy-json" class="btn-secondary">📋 Copiar</button>
+                <button id="btn-close-export" class="btn-secondary">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Ayuda -->
+    <div id="help-modal" class="modal" style="display: none;">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Ayuda - Simulador de Máquina de Turing</h3>
+                <button class="modal-close" id="modal-help-close">×</button>
+            </div>
+            <div class="modal-body">
+                <h4>¿Qué es una Máquina de Turing?</h4>
+                <p>Una Máquina de Turing es un modelo matemático de computación que define una máquina abstracta capaz de simular cualquier algoritmo computacional.</p>
+
+                <h4>Componentes:</h4>
+                <ul>
+                    <li><strong>Cinta:</strong> Secuencia infinita de celdas que contienen símbolos</li>
+                    <li><strong>Cabeza lectora/escritora:</strong> Lee y escribe símbolos en la cinta</li>
+                    <li><strong>Estados:</strong> Configuración actual de la máquina</li>
+                    <li><strong>Transiciones:</strong> Reglas que definen el comportamiento</li>
+                </ul>
+
+                <h4>Cómo usar el simulador:</h4>
+                <ol>
+                    <li>Selecciona un ejemplo predefinido o configura tu propia máquina</li>
+                    <li>Ingresa los datos de entrada en las cintas</li>
+                    <li>Usa los controles para ejecutar paso a paso o automáticamente</li>
+                    <li>Observa el historial y el diagrama de estados</li>
+                </ol>
+
+                <h4>Formato de Transiciones:</h4>
+                <p>Las transiciones se definen como: <code>(estado_actual, símbolos_leídos) → (estado_siguiente, símbolos_escritos, movimientos)</code></p>
+                <p><strong>Movimientos:</strong> L (izquierda), R (derecha), S (stay/permanece)</p>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-close-help" class="btn-primary">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <!-- Utilidades -->
+    <script src="src/utils/Constants.js"></script>
+    <script src="src/utils/EventBus.js"></script>
+    <script src="src/utils/Logger.js"></script>
+
+    <!-- Core -->
+    <script src="src/core/State.js"></script>
+    <script src="src/core/Transition.js"></script>
+    <script src="src/core/Tape.js"></script>
+    <script src="src/core/ExecutionTree.js"></script>
+    <script src="src/core/TuringMachine.js"></script>
+
+    <!-- Servicios -->
+    <script src="src/services/AnimationEngine.js"></script>
+    <script src="src/services/ImportExportService.js"></script>
+    <script src="src/services/ExampleLoader.js"></script>
+    <script src="src/services/ValidationService.js"></script>
+
+    <!-- Componentes -->
+    <script src="src/components/TapeViewer.js"></script>
+    <script src="src/components/StateDiagram.js"></script>
+    <script src="src/components/TransitionTable.js"></script>
+    <script src="src/components/ExecutionHistory.js"></script>
+    <script src="src/components/ControlPanel.js"></script>
+    <script src="src/components/ConfigurationPanel.js"></script>
+
+    <!-- App Principal -->
+    <script src="src/app.js"></script>
+</body>
+</html>

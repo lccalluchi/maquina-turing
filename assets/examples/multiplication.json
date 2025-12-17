@@ -1,0 +1,154 @@
+{
+  "version": "1.0",
+  "timestamp": "2025-01-01T00:00:00.000Z",
+  "configuration": {
+    "name": "Multiplicación Unaria",
+    "description": "Multiplica dos números en notación unaria (1s). Ejemplo: 111*11 = 111111 (3*2=6)",
+    "numberOfTapes": 3,
+    "alphabet": ["1", "*"],
+    "tapeAlphabet": ["1", "*", "X", "_"],
+    "blankSymbol": "_",
+    "states": [
+      {
+        "id": "q0",
+        "name": "Inicio",
+        "type": "initial",
+        "position": {"x": 100, "y": 200}
+      },
+      {
+        "id": "q1",
+        "name": "Copiar primer número",
+        "type": "normal",
+        "position": {"x": 250, "y": 150}
+      },
+      {
+        "id": "q2",
+        "name": "Buscar segundo número",
+        "type": "normal",
+        "position": {"x": 400, "y": 150}
+      },
+      {
+        "id": "q3",
+        "name": "Marcar segundo",
+        "type": "normal",
+        "position": {"x": 250, "y": 250}
+      },
+      {
+        "id": "q4",
+        "name": "Copiar a resultado",
+        "type": "normal",
+        "position": {"x": 400, "y": 250}
+      },
+      {
+        "id": "q5",
+        "name": "Verificar fin",
+        "type": "normal",
+        "position": {"x": 550, "y": 200}
+      },
+      {
+        "id": "q_accept",
+        "name": "Multiplicación Completa",
+        "type": "accept",
+        "position": {"x": 700, "y": 200}
+      }
+    ],
+    "initialState": "q0",
+    "acceptStates": ["q_accept"],
+    "rejectStates": [],
+    "transitions": [
+      {
+        "fromState": "q0",
+        "toState": "q1",
+        "readSymbols": ["1", "_", "_"],
+        "writeSymbols": ["1", "1", "_"],
+        "movements": ["R", "R", "S"]
+      },
+      {
+        "fromState": "q1",
+        "toState": "q1",
+        "readSymbols": ["1", "_", "_"],
+        "writeSymbols": ["1", "1", "_"],
+        "movements": ["R", "R", "S"]
+      },
+      {
+        "fromState": "q1",
+        "toState": "q2",
+        "readSymbols": ["*", "_", "_"],
+        "writeSymbols": ["*", "_", "_"],
+        "movements": ["R", "L", "S"]
+      },
+      {
+        "fromState": "q2",
+        "toState": "q3",
+        "readSymbols": ["1", "1", "_"],
+        "writeSymbols": ["X", "1", "_"],
+        "movements": ["L", "S", "S"]
+      },
+      {
+        "fromState": "q2",
+        "toState": "q_accept",
+        "readSymbols": ["_", "1", "_"],
+        "writeSymbols": ["_", "1", "_"],
+        "movements": ["S", "S", "S"]
+      },
+      {
+        "fromState": "q3",
+        "toState": "q3",
+        "readSymbols": ["1", "1", "_"],
+        "writeSymbols": ["1", "1", "_"],
+        "movements": ["L", "S", "S"]
+      },
+      {
+        "fromState": "q3",
+        "toState": "q3",
+        "readSymbols": ["X", "1", "_"],
+        "writeSymbols": ["X", "1", "_"],
+        "movements": ["L", "S", "S"]
+      },
+      {
+        "fromState": "q3",
+        "toState": "q4",
+        "readSymbols": ["*", "1", "_"],
+        "writeSymbols": ["*", "1", "_"],
+        "movements": ["L", "S", "R"]
+      },
+      {
+        "fromState": "q4",
+        "toState": "q4",
+        "readSymbols": ["1", "1", "_"],
+        "writeSymbols": ["1", "1", "1"],
+        "movements": ["L", "S", "R"]
+      },
+      {
+        "fromState": "q4",
+        "toState": "q5",
+        "readSymbols": ["_", "1", "_"],
+        "writeSymbols": ["_", "1", "_"],
+        "movements": ["R", "S", "S"]
+      },
+      {
+        "fromState": "q5",
+        "toState": "q5",
+        "readSymbols": ["1", "1", "_"],
+        "writeSymbols": ["1", "1", "_"],
+        "movements": ["R", "S", "S"]
+      },
+      {
+        "fromState": "q5",
+        "toState": "q5",
+        "readSymbols": ["X", "1", "_"],
+        "writeSymbols": ["X", "1", "_"],
+        "movements": ["R", "S", "S"]
+      },
+      {
+        "fromState": "q5",
+        "toState": "q2",
+        "readSymbols": ["*", "1", "_"],
+        "writeSymbols": ["*", "1", "_"],
+        "movements": ["R", "S", "S"]
+      }
+    ],
+    "isDeterministic": true
+  },
+  "exampleInput": ["111*11", "", ""]
+}
