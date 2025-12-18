@@ -45,10 +45,7 @@ La ventana del simulador se abrirá automáticamente, mostrando la interfaz grá
 
 La interfaz del simulador está dividida en cinco secciones principales:
 
-![Estructura del Simulador](imagenes/estructura_completa.png)
-*Figura 1: Vista general del simulador mostrando las cinco secciones principales*
-
-**INSTRUCCIONES PARA LA IMAGEN**: Capture la pantalla completa del simulador con un número cargado (puede ser el 7) mostrando claramente las 5 secciones numeradas como aparecen en la captura de referencia.
+<img width="1600" height="865" alt="image" src="https://github.com/user-attachments/assets/67da6a39-640a-4ca5-b2aa-c33d1718fdcb" />
 
 ### 1. Configuración
 
@@ -214,23 +211,12 @@ Cinta cargada: número 7 = 1111111 en notación unaria
 - Tamaño final de cinta: 9
 - Estado final: q_aceptar
 
-![Ejecución Número 7](imagenes/ejecucion_7_completa.png)
-*Figura 2: Pantalla completa de la ejecución finalizada para el número 7 (ES PRIMO)*
-
-**INSTRUCCIONES PARA LA IMAGEN `ejecucion_7_completa.png`**: 
-1. Ejecute el simulador con el número 7
-2. Espere a que termine completamente la ejecución
-3. Capture la pantalla completa mostrando el resultado "EL NÚMERO 7 ES PRIMO"
-4. Asegúrese de que se vean claramente todas las secciones: configuración, controles, estado, cinta, log, diagrama del autómata y transición actual
+<img width="1913" height="1022" alt="image" src="https://github.com/user-attachments/assets/07ae9475-78cb-4ce5-aaf6-ef8d3096afad" />
 
 ![Log Completo Número 7](imagenes/log_7_completo.png)
 *Figura 3: Ventana de log completo de la ejecución del número 7*
 
-**INSTRUCCIONES PARA LA IMAGEN `log_7_completo.png`**: 
-1. Después de ejecutar el número 7 completamente
-2. Presione el botón "Ver Log" (color verde azulado)
-3. Capture la ventana emergente completa que muestra todo el log
-4. Asegúrese de que se vea el título "Ejecución: Número 7" y el contenido del log con todas las transiciones
+<img width="891" height="1022" alt="image" src="https://github.com/user-attachments/assets/02a080b4-c851-40a7-916a-d290658fe855" />
 
 ### Ejemplo 2: Número No Primo (50)
 
@@ -264,23 +250,9 @@ Cinta cargada: número 50 = 1111111111111111111111111111111111111111111111111111
 - Estado final: q_rechazar
 - Motivo: Número par detectado durante verificación de divisibilidad por 2
 
-![Ejecución Número 50](imagenes/ejecucion_50_completa.png)
-*Figura 4: Pantalla completa de la ejecución finalizada para el número 50 (NO ES PRIMO)*
+<img width="1910" height="1028" alt="image" src="https://github.com/user-attachments/assets/72e94c96-574d-4247-b89c-da62dbb6c247" />
 
-**INSTRUCCIONES PARA LA IMAGEN `ejecucion_50_completa.png`**: 
-1. Ejecute el simulador con el número 50
-2. Espere a que termine completamente la ejecución
-3. Capture la pantalla completa mostrando el resultado "EL NÚMERO 50 NO ES PRIMO"
-4. Asegúrese de que se vean claramente todas las secciones con el estado final de rechazo
-
-![Log Completo Número 50](imagenes/log_50_completo.png)
-*Figura 5: Ventana de log completo de la ejecución del número 50*
-
-**INSTRUCCIONES PARA LA IMAGEN `log_50_completo.png`**: 
-1. Después de ejecutar el número 50 completamente
-2. Presione el botón "Ver Log" (color verde azulado)
-3. Capture la ventana emergente completa que muestra todo el log
-4. Asegúrese de que se vea el título "Ejecución: Número 50" y el resultado "NO ES PRIMO"
+<img width="892" height="1016" alt="image" src="https://github.com/user-attachments/assets/f4176527-fed4-4d2d-9d59-cc4dbf3e5ad7" />
 
 ## Función de Transición
 
@@ -422,9 +394,6 @@ Este proyecto fue desarrollado como material educativo para el curso de Teoría 
 - Hopcroft, J. E., Motwani, R., & Ullman, J. D. (2006). Introduction to Automata Theory, Languages, and Computation.
 - Sipser, M. (2012). Introduction to the Theory of Computation.
 
-## Autor
-
-Simulador TdC
 
 ## Fecha
 
@@ -433,3 +402,4 @@ Diciembre 2025
 ## Licencia
 
 Este proyecto es de uso académico y educativo.
+
